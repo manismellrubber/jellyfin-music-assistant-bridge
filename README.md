@@ -12,6 +12,16 @@ Browse Music Assistant and play its audio in Jellyfin's native player. Music Ass
 - Synchronizes current-item pause/resume, stop and playback position. Native Jellyfin queue next/previous and finite-track paused seeking were tested.
 - Works alongside the separately installed [Retro Players](https://github.com/rudydakar/jellyfin-retro-players) plugin; Retro Players is optional and is not bundled.
 
+## Screenshots
+
+Both screenshots show the bridge playing the same Spotify song in Jellyfin Web.
+
+| Standard Jellyfin player | With optional Retro Players |
+| --- | --- |
+| ![Standard Jellyfin Web player playing All The Small Things](docs/images/standard-jellyfin-player.jpg) | ![Retro Players car-stereo interface playing All The Small Things](docs/images/retro-players.jpg) |
+
+The standard player works without Retro Players. The car-stereo design and equalizer on the right are provided by **[Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players)**, installed separately; those visuals are not included in this bridge. Click an image to view it at full size. The screenshots omit the browser address bar and private server settings.
+
 ## Player appearance and credit
 
 The retro stereo, equalizer, visualizer and other themed player appearances shown in our demonstrations come from **[Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players)**, a separate optional plugin. Credit for those player designs belongs to that project; they are not part of Music Assistant Bridge and are not included in this download.
