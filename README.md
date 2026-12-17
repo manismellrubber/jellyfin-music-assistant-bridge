@@ -1,0 +1,61 @@
+# Music Assistant Bridge for Jellyfin
+
+Browse Music Assistant and play its audio in Jellyfin's native player. Music Assistant handles source accounts, catalog access and streaming; Jellyfin handles the client player and audio transcoding.
+
+**Experimental community plugin, version 0.1.8.0.** Tested with Jellyfin **12.4.0**, Music Assistant **2.10.16**, and Jellyfin Web. This is a working personal project being shared, not an official Jellyfin, Music Assistant or Spotify integration. Other versions and native TV/mobile clients are untested.
+
+## What it does
+
+- Adds a **Music Assistant** channel with tracks, albums, artists, playlists, ambient sounds and search results.
+- Adds a floating Music Assistant search/library button to Jellyfin Web.
+- Plays MA streams through Jellyfin, including its HTTPS endpoint; clients do not need direct access to MA's stream URL.
+- Synchronizes current-item pause/resume, stop and playback position. Native Jellyfin queue next/previous and finite-track paused seeking were tested.
+- Works alongside the separately installed [Retro Players](https://github.com/rudydakar/jellyfin-retro-players) plugin; Retro Players is optional and is not bundled.
+
+## Read before installing
+
+- Back up Jellyfin's configuration/database before adding plugins. Stop Jellyfin for a consistent backup. Keep the backup outside the active configuration tree when practical.
+- Jellyfin and MA must be reachable from each other on a trusted network. The included MA MSX Bridge exposes a LAN companion HTTP/WebSocket service; this plugin does not add authentication to that service. Do not expose port 8099 directly to the Internet.
+- The plugin stores its MA access token in Jellyfin's plugin XML configuration. Restrict access to that file and to backups. Use a dedicated non-admin MA account, not a Home Assistant administrator token.
+- Only explicitly listed Jellyfin user IDs can use the channel. An empty allowlist permits nobody.
+- This is not a complete mirror of MA's queue. Jellyfin owns the visible queue, shuffle and repeat; MA receives the current item. One active MA output is supported per allowed Jellyfin account. Two devices using the same account can interfere.
+- Streams are transcoded by Jellyfin to support seeking. This uses server resources and can re-encode compressed audio. Do not assume lossless playback.
+- A working source login/catalog does not prove that source can stream. First test your source in Music Assistant.
+
+## Full installation and configuration
+
+See [SETUP.md](SETUP.md) for the complete procedure, including Docker paths, MA account/token creation, virtual-player permissions, Jellyfin user IDs, XML configuration, Spotify Soloist pairing, verification, and removal.
+
+## Build
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+```sh
+dotnet build Jellyfin.Plugin.MusicAssistantBridge -c Release
+```
+
+Copy only `Jellyfin.Plugin.MusicAssistantBridge.dll` from `Jellyfin.Plugin.MusicAssistantBridge/bin/Release/net10.0/` to a new plugin directory in Jellyfin's **data plugins directory**, then restart and configure it. Do not copy Jellyfin's dependency DLLs from the build directory. GitHub Actions also builds a downloadable plugin ZIP artifact; workflow artifacts may require a GitHub sign-in and expire.
+
+## Verification performed
+
+Tests on December 16–17, 2026:
+
+- Release build and JavaScript syntax check.
+- Real Spotify song streamed by MA as MP3, decoded successfully by FFmpeg, then played in native Jellyfin Web with Retro Players. Browser tests were muted: decoded/playable audio was verified, room-speaker audibility was not.
+- Browse/search, native pause reflected in MA, resume, two-track next/previous, and paused seeking on a finite test track.
+- Channel absent for a different existing Jellyfin account; anonymous status requests denied.
+
+This is a targeted functional check, not a full security audit or a compatibility guarantee. No claim is made for every provider, long-running sessions, multiple users, or all Jellyfin clients.
+
+## Project structure
+
+- `Jellyfin.Plugin.MusicAssistantBridge/`: server plugin and embedded web search UI.
+- `SETUP.md`: full setup and troubleshooting.
+- `ARCHITECTURE.md`: protocol details and implementation lessons.
+- `.github/workflows/build.yml`: build and package the single plugin DLL.
+
+Private deployment helpers, personal server addresses, credentials, user IDs, screenshots and home-server history are intentionally excluded.
+
+## License and credits
+
+Plugin source: **GPL-2.0-or-later**; see [LICENSE](LICENSE). Jellyfin, Music Assistant, MSX and Retro Players are separate projects under their respective licenses. No Spotify binary, credentials, music or third-party plugin is distributed here. Source-provider terms and subscription requirements still apply.
