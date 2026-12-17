@@ -12,6 +12,12 @@ Browse Music Assistant and play its audio in Jellyfin's native player. Music Ass
 - Synchronizes current-item pause/resume, stop and playback position. Native Jellyfin queue next/previous and finite-track paused seeking were tested.
 - Works alongside the separately installed [Retro Players](https://github.com/rudydakar/jellyfin-retro-players) plugin; Retro Players is optional and is not bundled.
 
+## Player appearance and credit
+
+The retro stereo, equalizer, visualizer and other themed player appearances shown in our demonstrations come from **[Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players)**, a separate optional plugin. Credit for those player designs belongs to that project; they are not part of Music Assistant Bridge and are not included in this download.
+
+Our end-to-end playback tests used Jellyfin Web with Retro Players installed. We have **not separately verified the appearance or full behavior of the stock Jellyfin player with Retro Players disabled**. The bridge supplies the Music Assistant channel/search and audio connection; your player may look different depending on installed plugins and the Jellyfin client. Screenshots from our setup should not be treated as the standard bridge interface.
+
 ## Read before installing
 
 - Back up Jellyfin's configuration/database before adding plugins. Stop Jellyfin for a consistent backup. Keep the backup outside the active configuration tree when practical.
