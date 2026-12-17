@@ -79,7 +79,7 @@ This is a targeted functional check, not a full security audit or a compatibilit
 - `ARCHITECTURE.md`: protocol details and implementation lessons.
 - `.github/workflows/build.yml`: build and package the single plugin DLL.
 
-Private deployment helpers, personal server addresses, credentials, user IDs, screenshots and home-server history are intentionally excluded.
+Private deployment helpers, personal server addresses, credentials, user IDs and home-server history are excluded. Only the reviewed player screenshots above are included.
 
 ## License and credits
 
