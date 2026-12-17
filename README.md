@@ -26,7 +26,15 @@ Browse Music Assistant and play its audio in Jellyfin's native player. Music Ass
 
 See [SETUP.md](SETUP.md) for the complete procedure, including Docker paths, MA account/token creation, virtual-player permissions, Jellyfin user IDs, XML configuration, Spotify Soloist pairing, verification, and removal.
 
-## Build
+## Download — no build required
+
+Download **[MusicAssistantBridge-0.1.8.0.zip](https://github.com/manismellrubber/jellyfin-music-assistant-bridge/releases/download/v0.1.8.0/MusicAssistantBridge-0.1.8.0.zip)** from the [release page](https://github.com/manismellrubber/jellyfin-music-assistant-bridge/releases/tag/v0.1.8.0). This is an experimental preview for **Jellyfin 12.4.0**.
+
+Extract the ZIP, stop Jellyfin, copy the single plugin DLL into its data plugins directory, and restart. Then follow [SETUP.md](SETUP.md) to connect your Music Assistant server and allow your Jellyfin user. Configuration is still required; no compiler or .NET SDK is needed on the installer's computer.
+
+Use the attached `SHA256SUMS` to verify the ZIP. The ZIP also includes the full setup guide and license. Choose the named plugin ZIP, not GitHub's automatically generated **Source code** archive.
+
+## Build from source (optional)
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 

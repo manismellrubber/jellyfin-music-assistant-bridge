@@ -52,7 +52,34 @@ The allowlist uses a Jellyfin user **GUID**, not a username:
 
 Do not enable Jellyfin's unauthenticated/anonymous access as a workaround. No account password needs to be shared with this plugin.
 
-## 5. Build and install the DLL
+## 5. Download and install the DLL (no build required)
+
+Download [MusicAssistantBridge-0.1.8.0.zip](https://github.com/manismellrubber/jellyfin-music-assistant-bridge/releases/download/v0.1.8.0/MusicAssistantBridge-0.1.8.0.zip) and `SHA256SUMS` from the [versioned release](https://github.com/manismellrubber/jellyfin-music-assistant-bridge/releases/tag/v0.1.8.0). No GitHub sign-in or build tools are needed for public release downloads.
+
+Verify the ZIP before extracting:
+
+Linux:
+
+```sh
+sha256sum -c SHA256SUMS
+```
+
+macOS:
+
+```sh
+shasum -a 256 -c SHA256SUMS
+```
+
+Windows PowerShell (compare the printed hash with SHA256SUMS):
+
+```powershell
+Get-FileHash .\MusicAssistantBridge-0.1.8.0.zip -Algorithm SHA256
+```
+
+Extract the ZIP. It contains a single `Jellyfin.Plugin.MusicAssistantBridge.dll`, setup/readme/license documents and a checksum of the DLL. Follow **Install the DLL** below. Do not choose GitHub's automatic Source code ZIP; that is for developers.
+
+### Optional: build from source
+
 
 From a clone or downloaded source archive with .NET 10 SDK installed:
 
@@ -65,6 +92,8 @@ The DLL is:
 ```
 Jellyfin.Plugin.MusicAssistantBridge/bin/Release/net10.0/Jellyfin.Plugin.MusicAssistantBridge.dll
 ```
+
+### Install the DLL
 
 Stop Jellyfin. Create a plugin subdirectory, for example:
 
