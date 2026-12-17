@@ -186,7 +186,7 @@ Important diagnostic correction: MA's `config/providers/get` response exposes ed
 2. Browse Tracks, Albums, Artists or Playlists. Use the floating **Music Assistant** button for source search or to return to the channel.
 3. Start a known working track at a low volume. Confirm playback time advances, then pause/resume.
 4. Try a two-track native Jellyfin queue and next/previous. For a finite track, pause and seek to a different point.
-5. If you use Retro Players, install it separately from its official repository. Our playback tests used Retro Players; stock-player appearance and full behavior without it have not been independently verified. The retro stereo/equalizer/visualizer belongs to [Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players), not this bridge. It is optional and not bundled.
+5. If you use Retro Players, install it separately from its official repository. The standard Jellyfin Web player was separately tested on December 17, 2026 with the Retro Players script blocked in an isolated tab: playback, pause/resume, seeking and next/previous passed. The server plugin stayed installed; native TV/mobile clients remain untested. The retro stereo/equalizer/visualizer belongs to [Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players), not this bridge. It is optional and not bundled.
 6. Sign in as a non-allowlisted account: it should not have the channel or an authorized search/status endpoint.
 
 Jellyfin's generic search is not the source-catalog search UI. Old custom search-result links may expire after a newer search; use the floating button to generate a new one.
