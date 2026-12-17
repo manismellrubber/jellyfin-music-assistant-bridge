@@ -16,7 +16,7 @@ Browse Music Assistant and play its audio in Jellyfin's native player. Music Ass
 
 The retro stereo, equalizer, visualizer and other themed player appearances shown in our demonstrations come from **[Retro Players by rudydakar](https://github.com/rudydakar/jellyfin-retro-players)**, a separate optional plugin. Credit for those player designs belongs to that project; they are not part of Music Assistant Bridge and are not included in this download.
 
-Our end-to-end playback tests used Jellyfin Web with Retro Players installed. We have **not separately verified the appearance or full behavior of the stock Jellyfin player with Retro Players disabled**. The bridge supplies the Music Assistant channel/search and audio connection; your player may look different depending on installed plugins and the Jellyfin client. Screenshots from our setup should not be treated as the standard bridge interface.
+On December 17, 2026 we also verified the **standard Jellyfin Web player with the Retro Players script blocked in an isolated browser tab**. Spotify playback, pause/resume, paused seeking, and native next/previous tracks passed. Network events confirmed the Retro Players script was blocked; its server plugin stayed installed, and no restart was needed. The temporary block was removed after testing. This verifies the stock web-player path, not every native TV/mobile client. The bridge supplies the Music Assistant channel/search and audio connection; the retro stereo/equalizer/visualizer appearance still requires the separate Retro Players plugin.
 
 ## Read before installing
 
@@ -58,6 +58,7 @@ Tests on December 16–17, 2026:
 - Real Spotify song streamed by MA as MP3, decoded successfully by FFmpeg, then played in native Jellyfin Web with Retro Players. Browser tests were muted: decoded/playable audio was verified, room-speaker audibility was not.
 - Browse/search, native pause reflected in MA, resume, two-track next/previous, and paused seeking on a finite test track.
 - Channel absent for a different existing Jellyfin account; anonymous status requests denied.
+- Standard Jellyfin Web player with Retro Players script absent: Spotify playback and pause/resume, paused seek to 41.75 seconds, next to a second song, and previous back to the first. Tests muted; native TV/mobile clients remain untested.
 
 This is a targeted functional check, not a full security audit or a compatibility guarantee. No claim is made for every provider, long-running sessions, multiple users, or all Jellyfin clients.
 
